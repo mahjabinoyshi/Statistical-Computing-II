@@ -1,0 +1,999 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={2023.R},
+  pdfauthor={oyshi},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{2023.R}
+\author{oyshi}
+\date{2026-05-06}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Generate Dataset For Exam:}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2021134003}\NormalTok{)}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{10000}
+\NormalTok{Gender }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Male"}\NormalTok{, }\StringTok{"Female"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.48}\NormalTok{, }\FloatTok{0.52}\NormalTok{))}
+
+\NormalTok{Diet\_type }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Vegetarian"}\NormalTok{, }\StringTok{"Non{-}Vegetarian"}\NormalTok{, }\StringTok{"Vegan"}\NormalTok{, }\StringTok{"Pescatarian"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.6}\NormalTok{, }\FloatTok{0.1}\NormalTok{, }\FloatTok{0.1}\NormalTok{))}
+
+\NormalTok{Sleep\_quality }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Poor"}\NormalTok{, }\StringTok{"Average"}\NormalTok{, }\StringTok{"Good"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.3}\NormalTok{))}
+
+\NormalTok{Employment\_status }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Employed"}\NormalTok{, }\StringTok{"Unemployed"}\NormalTok{, }\StringTok{"Retired"}\NormalTok{, }\StringTok{"Student"}\NormalTok{), n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.6}\NormalTok{, }\FloatTok{0.2}\NormalTok{, }\FloatTok{0.1}\NormalTok{, }\FloatTok{0.1}\NormalTok{))}
+
+\NormalTok{Height }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Gender }\SpecialCharTok{==} \StringTok{"Male"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{175}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{162}\NormalTok{, }\AttributeTok{sd =} \DecValTok{7}\NormalTok{))}
+
+\NormalTok{Weight }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Gender }\SpecialCharTok{==} \StringTok{"Male"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{78}\NormalTok{, }\AttributeTok{sd =} \DecValTok{12}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{65}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{))}
+
+\NormalTok{Waist\_circumference }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Weight }\SpecialCharTok{\textgreater{}} \DecValTok{80}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{95}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{80}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{))}
+
+\NormalTok{Physical\_activity }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Employment\_status }\SpecialCharTok{==} \StringTok{"Employed"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{120}\NormalTok{, }\AttributeTok{sd =} \DecValTok{40}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{180}\NormalTok{, }\AttributeTok{sd =} \DecValTok{50}\NormalTok{))}
+
+\NormalTok{Heart\_rate }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Physical\_activity }\SpecialCharTok{\textgreater{}} \DecValTok{150}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{70}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{78}\NormalTok{, }\AttributeTok{sd =} \DecValTok{10}\NormalTok{))}
+
+\NormalTok{Glucose\_level }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Diet\_type }\SpecialCharTok{==} \StringTok{"Non{-}Vegetarian"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{110}\NormalTok{, }\AttributeTok{sd =} \DecValTok{15}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{95}\NormalTok{, }\AttributeTok{sd =} \DecValTok{12}\NormalTok{))}
+
+\NormalTok{Work\_hours }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Employment\_status }\SpecialCharTok{==} \StringTok{"Employed"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{45}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{10}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{))}
+
+\NormalTok{Stress\_level }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Work\_hours }\SpecialCharTok{\textgreater{}} \DecValTok{40}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{60}\NormalTok{, }\AttributeTok{sd =} \DecValTok{15}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{40}\NormalTok{, }\AttributeTok{sd =} \DecValTok{15}\NormalTok{))}
+
+\NormalTok{Vitamin\_D\_level }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(Sleep\_quality }\SpecialCharTok{==} \StringTok{"Poor"}\NormalTok{, }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{25}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{), }\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{35}\NormalTok{, }\AttributeTok{sd =} \DecValTok{5}\NormalTok{))}
+
+
+\NormalTok{main\_data }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(Gender, Diet\_type, Sleep\_quality, Employment\_status,}
+\NormalTok{                        Height, Weight, Waist\_circumference, Heart\_rate, Glucose\_level,}
+\NormalTok{                        Physical\_activity, Work\_hours, Stress\_level, Vitamin\_D\_level)}
+
+\NormalTok{exam\_data }\OtherTok{\textless{}{-}}\NormalTok{ main\_data[}\FunctionTok{sample}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(main\_data), }\DecValTok{2000}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{FALSE}\NormalTok{), ]}
+
+\FunctionTok{View}\NormalTok{(exam\_data)}
+
+\CommentTok{\#1.a.i:Display Structure of your generated dataset.Create a Frequency Table for Gender}
+\FunctionTok{str}\NormalTok{(exam\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 'data.frame':    2000 obs. of  13 variables:
+##  $ Gender             : chr  "Male" "Female" "Male" "Female" ...
+##  $ Diet_type          : chr  "Non-Vegetarian" "Non-Vegetarian" "Non-Vegetarian" "Non-Vegetarian" ...
+##  $ Sleep_quality      : chr  "Average" "Average" "Good" "Poor" ...
+##  $ Employment_status  : chr  "Unemployed" "Retired" "Employed" "Student" ...
+##  $ Height             : num  176 171 185 157 159 ...
+##  $ Weight             : num  77.7 62 70.3 36.4 60.2 ...
+##  $ Waist_circumference: num  78.4 79 85.8 84.3 90 ...
+##  $ Heart_rate         : num  75.6 80.9 73.2 66.8 75.4 ...
+##  $ Glucose_level      : num  99.1 112.5 121.1 102.3 87.9 ...
+##  $ Physical_activity  : num  264 156 136 204 203 ...
+##  $ Work_hours         : num  11.08 8.45 42.35 9.65 44.74 ...
+##  $ Stress_level       : num  28.5 56.9 51.7 36.7 65.5 ...
+##  $ Vitamin_D_level    : num  41.6 35.5 36.3 20.5 35.3 ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Gender)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Female   Male 
+##   1045    955
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Interpretation:}
+\CommentTok{\# The dataset has 2000 observations and 13 variables (mix of categorical and numeric).}
+\CommentTok{\# Categorical variables include Gender, Diet type, Sleep quality, and Employment status.}
+\CommentTok{\# Remaining variables are numeric health{-}related measures (e.g., height, weight, glucose, stress).}
+\CommentTok{\# Gender distribution: 1045 females and 955 males → slightly more females.}
+
+\CommentTok{\#1.a.ii:Use a bar diagram to present the distribution of Diet\_type.Also present the percentage of Sleep\_Quality using a pie chart.}
+\FunctionTok{barplot}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Work\_hours) }\CommentTok{\#Barplot For numeric column}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{barplot}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Diet\_type)) }\CommentTok{\#Barplot For Categorical Column}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Diet\_type))}\SpecialCharTok{*}\DecValTok{100} \CommentTok{\#Percentage}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Non-Vegetarian    Pescatarian          Vegan     Vegetarian 
+##          61.55           9.05           9.25          20.15
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Diet\_type))}\SpecialCharTok{*}\DecValTok{100} \CommentTok{\#Barplot with percentage}
+\NormalTok{bp }\OtherTok{\textless{}{-}} \FunctionTok{barplot}\NormalTok{(x)}
+\FunctionTok{text}\NormalTok{(bp, x, }\FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.1f\%\%"}\NormalTok{, x))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:The majority are Non{-}Vegetarian (61.55\%), while Vegetarian (20.15\%) is the second largest group; Pescatarian (9.05\%) and Vegan (9.25\%) represent small and nearly equal proportions.}
+
+\CommentTok{\#Present the percentage of Sleep\_Quality using a pie chart.}
+\FunctionTok{pie}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_quality))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_quality)) }\SpecialCharTok{*} \DecValTok{100}
+\FunctionTok{pie}\NormalTok{(x, }\AttributeTok{labels =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%s}\SpecialCharTok{\textbackslash{}n}\StringTok{\%.1f\%\%"}\NormalTok{, }\FunctionTok{names}\NormalTok{(x), x))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-5.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:The majority reported [Largest Category] ([X]\%), followed by [Next Category] ([Y]\%) and [Smallest Category] ([Z]\%).}
+
+\CommentTok{\#1.b.a:Compute appropriate summary statistics for Physical activity and stress level.Justify your choice of summary statistics}
+\FunctionTok{summary}\NormalTok{(exam\_data[}\FunctionTok{c}\NormalTok{(}\StringTok{"Physical\_activity"}\NormalTok{, }\StringTok{"Stress\_level"}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  Physical_activity  Stress_level   
+##  Min.   :-18.78    Min.   :-10.88  
+##  1st Qu.:108.31    1st Qu.: 37.35  
+##  Median :141.43    Median : 49.16  
+##  Mean   :144.28    Mean   : 49.42  
+##  3rd Qu.:176.16    3rd Qu.: 61.60  
+##  Max.   :332.94    Max.   :103.48
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Physical\_activity)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  -18.78  108.31  141.43  144.28  176.16  332.94
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Stress\_level)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  -10.88   37.35   49.16   49.42   61.60  103.48
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Both are continuous numerical variables. The summary() function is the most appropriate because it instantly provides the central tendency (mean, median) and spread (minimum, maximum, and quartiles) needed to properly describe numerical distributions.}
+\CommentTok{\# (ii) Histogram with superimposed curve}
+\FunctionTok{hist}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Height,}\AttributeTok{prob=}\NormalTok{T)}
+\FunctionTok{lines}\NormalTok{(}\FunctionTok{density}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Height))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-6.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# (iii) Normal probability plot}
+\FunctionTok{qqnorm}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Vitamin\_D\_level)}
+\FunctionTok{qqline}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Vitamin\_D\_level)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-7.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:(peak left=Right{-}skewed)The histogram for [Variable Name] shows a [shape: e.g., bimodal / symmetric / right{-}skewed] distribution, which indicates that the data [reason: e.g., contains distinct groups / is mostly clustered around the average].The points on the Q{-}Q plot [behavior: e.g., closely follow / deviate from] the straight reference line, suggesting that the variable is [conclusion: e.g., approximately normal / not perfectly normal].}
+\CommentTok{\# (i) Create the factor and draw the boxplot}
+\NormalTok{exam\_data}\SpecialCharTok{$}\NormalTok{Diabetes\_Status }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Glucose\_level }\SpecialCharTok{\textless{}} \DecValTok{100}\NormalTok{, }\StringTok{"Normal"}\NormalTok{,}\FunctionTok{ifelse}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Glucose\_level }\SpecialCharTok{\textless{}=} \DecValTok{125}\NormalTok{, }\StringTok{"Prediabetes"}\NormalTok{, }\StringTok{"Diabetes"}\NormalTok{))}
+
+\FunctionTok{boxplot}\NormalTok{(Heart\_rate }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Diabetes\_Status, }\AttributeTok{data =}\NormalTok{ exam\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-8.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:The median heart rate and overall spread are nearly identical across all three groups. While each group has a few high outliers at the top, diabetes status does not appear to affect heart rate in this dataset}
+\CommentTok{\# (ii) Compare Quartiles and Coefficient of Variation (CV)}
+\CommentTok{\# Quartiles (summary gives min, Q1, median, Q3, max)}
+\FunctionTok{tapply}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Stress\_level, exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_quality, summary) }\CommentTok{\#For comparison tapply(Number\_Column, Category\_Column, Function)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $Average
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  -10.88   38.12   49.50   49.96   62.13   98.47 
+## 
+## $Good
+##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+##  -0.6155  36.8447  48.7846  49.0913  61.5864 101.7009 
+## 
+## $Poor
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   1.994  35.693  48.109  48.556  60.014 103.483
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Coefficient of Variation (Formula: SD / Mean * 100)}
+\FunctionTok{tapply}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Stress\_level, exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_quality, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{sd}\NormalTok{(x) }\SpecialCharTok{/} \FunctionTok{mean}\NormalTok{(x) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  Average     Good     Poor 
+## 35.00492 35.99216 38.01457
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#The Golden Rule of CV: Higher = More Inconsistent.}
+\CommentTok{\#iv)Calculate descriptive statistics of Stress Level for the respondents who are Vegetarian, having Good Sleep Quality, Weight \textless{} 70 Kg and Physical Activity \textgreater{}140 hours.}
+\CommentTok{\#Filter the dataset based on all conditions}
+\NormalTok{filtered\_data }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(exam\_data, Diet\_type }\SpecialCharTok{==} \StringTok{"Vegetarian"} \SpecialCharTok{\&} 
+\NormalTok{                          Sleep\_quality }\SpecialCharTok{==} \StringTok{"Good"} \SpecialCharTok{\&} 
+\NormalTok{                          Weight }\SpecialCharTok{\textless{}} \DecValTok{70} \SpecialCharTok{\&} 
+\NormalTok{                          Physical\_activity }\SpecialCharTok{\textgreater{}} \DecValTok{140}\NormalTok{)}
+
+\CommentTok{\# Get the descriptive statistics for Stress Level}
+\FunctionTok{summary}\NormalTok{(filtered\_data}\SpecialCharTok{$}\NormalTok{Stress\_level)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   25.02   38.58   47.78   47.14   53.80   75.12
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#2.i.Using an appropriate method, test whether the average Work Hours are less than 40 or not.}
+\FunctionTok{t.test}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Work\_hours,}\AttributeTok{mu=}\DecValTok{40}\NormalTok{,}\AttributeTok{alternative =} \StringTok{"less"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  One Sample t-test
+## 
+## data:  exam_data$Work_hours
+## t = -22.23, df = 1999, p-value < 2.2e-16
+## alternative hypothesis: true mean is less than 40
+## 95 percent confidence interval:
+##      -Inf 31.82064
+## sample estimates:
+## mean of x 
+##  31.16674
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Since the p{-}value (\textless{} 2.2e{-}16) is much less than 0.05, we reject the null hypothesis.}
+\CommentTok{\#ii.Do the average Vitamin D Level significantly differ between Poor and Others?}
+\CommentTok{\# 1. Group into "Poor" and "Others"}
+\NormalTok{exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_group }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Sleep\_quality }\SpecialCharTok{==} \StringTok{"Poor"}\NormalTok{, }\StringTok{"Poor"}\NormalTok{, }\StringTok{"Others"}\NormalTok{)}
+
+\CommentTok{\# 2. Run the t{-}test}
+\FunctionTok{t.test}\NormalTok{(Vitamin\_D\_level }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sleep\_group, }\AttributeTok{data =}\NormalTok{ exam\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  Vitamin_D_level by Sleep_group
+## t = 34.958, df = 582.55, p-value < 2.2e-16
+## alternative hypothesis: true difference in means between group Others and group Poor is not equal to 0
+## 95 percent confidence interval:
+##   9.520434 10.653871
+## sample estimates:
+## mean in group Others   mean in group Poor 
+##             35.22628             25.13913
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#iii.Recode the variable Employment Status into a new variable naming as Binary\_Employment having two categories "Employed" and "Other". Also, test whether the proportion of Employed people are equal among males and females.}
+\CommentTok{\# 1. Recode into "Employed" and "Other"}
+\NormalTok{exam\_data}\SpecialCharTok{$}\NormalTok{Binary\_Employment }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Employment\_status }\SpecialCharTok{==} \StringTok{"Employed"}\NormalTok{, }\StringTok{"Employed"}\NormalTok{, }\StringTok{"Other"}\NormalTok{)}
+
+\CommentTok{\# 2. Test the proportions between Gender and the new variable}
+\FunctionTok{prop.test}\NormalTok{(}\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Gender, exam\_data}\SpecialCharTok{$}\NormalTok{Binary\_Employment))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  2-sample test for equality of proportions with continuity correction
+## 
+## data:  table(exam_data$Gender, exam_data$Binary_Employment)
+## X-squared = 0.28588, df = 1, p-value = 0.5929
+## alternative hypothesis: two.sided
+## 95 percent confidence interval:
+##  -0.03121864  0.05664012
+## sample estimates:
+##    prop 1    prop 2 
+## 0.6095694 0.5968586
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#c.The Golden Rule:Use a t{-}test when you are comparing exactly 2 groups (like Male vs. Female).Use ANOVA when you are comparing 3 or more groups.In Question (c), you were asked to compare Waist Circumference across Diet Types.If you look at your R code from the beginning, Diet\_type has 4 categories: "Vegetarian", "Non{-}Vegetarian", "Vegan", and "Pescatarian".Because you are comparing 4 groups at the same time, you must use ANOVA.}
+\CommentTok{\#.Does Waist Circumference significantly differ across different Diet Types? If so, find the pairs of Diet Type that significantly differ.}
+\CommentTok{\# 1. Overall Test (ANOVA)}
+\NormalTok{anova\_model }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(Waist\_circumference }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Diet\_type, }\AttributeTok{data =}\NormalTok{ exam\_data)}
+\FunctionTok{summary}\NormalTok{(anova\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##               Df Sum Sq Mean Sq F value Pr(>F)
+## Diet_type      3    552   184.1   1.572  0.194
+## Residuals   1996 233765   117.1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Pairwise Test (Tukey HSD)}
+\FunctionTok{TukeyHSD}\NormalTok{(anova\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Tukey multiple comparisons of means
+##     95% family-wise confidence level
+## 
+## Fit: aov(formula = Waist_circumference ~ Diet_type, data = exam_data)
+## 
+## $Diet_type
+##                                  diff        lwr       upr     p adj
+## Pescatarian-Non-Vegetarian -1.6315209 -3.8466215 0.5835796 0.2309709
+## Vegan-Non-Vegetarian       -0.3522034 -2.5463273 1.8419205 0.9762929
+## Vegetarian-Non-Vegetarian   0.4070296 -1.1899115 2.0039706 0.9136912
+## Vegan-Pescatarian           1.2793175 -1.6297902 4.1884253 0.6705501
+## Vegetarian-Pescatarian      2.0385505 -0.4512183 4.5283193 0.1517293
+## Vegetarian-Vegan            0.7592329 -1.7118919 3.2303578 0.8590378
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#.Generate a contingency table of Employment Status and Diet Type, and test whether there is a significant association between these two variables.}
+\CommentTok{\# 1. Contingency Table}
+\FunctionTok{table}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Employment\_status, exam\_data}\SpecialCharTok{$}\NormalTok{Diet\_type)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##             
+##              Non-Vegetarian Pescatarian Vegan Vegetarian
+##   Employed              738         106   103        260
+##   Retired               100          20    26         31
+##   Student               134          19    18         35
+##   Unemployed            259          36    38         77
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Chi{-}Square Test of Independence}
+\FunctionTok{chisq.test}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Employment\_status, exam\_data}\SpecialCharTok{$}\NormalTok{Diet\_type)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Pearson's Chi-squared test
+## 
+## data:  exam_data$Employment_status and exam_data$Diet_type
+## X-squared = 12.038, df = 9, p-value = 0.2112
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#3.a:Present correlation matrix of all the numerical variables and comment on your results.Do all these correlations significantly differ from zero?}
+\CommentTok{\#1. Automatically find all Numeric variables}
+\FunctionTok{cor}\NormalTok{(exam\_data[}\FunctionTok{sapply}\NormalTok{(exam\_data,is.numeric)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                          Height      Weight Waist_circumference   Heart_rate
+## Height               1.00000000  0.35408174         0.174050958  0.028942358
+## Weight               0.35408174  1.00000000         0.477838675  0.011683301
+## Waist_circumference  0.17405096  0.47783867         1.000000000 -0.041445453
+## Heart_rate           0.02894236  0.01168330        -0.041445453  1.000000000
+## Glucose_level        0.01332050  0.01586685         0.018406087 -0.008989171
+## Physical_activity   -0.01539931 -0.00775506         0.030731486 -0.310703181
+## Work_hours           0.01994534  0.02292830        -0.006109503  0.173535392
+## Stress_level         0.03229008  0.01862183         0.016499967  0.066982836
+## Vitamin_D_level     -0.02273173 -0.01758313         0.008301408 -0.006552326
+##                     Glucose_level Physical_activity   Work_hours Stress_level
+## Height                0.013320503       -0.01539931  0.019945340  0.032290075
+## Weight                0.015866854       -0.00775506  0.022928303  0.018621826
+## Waist_circumference   0.018406087        0.03073149 -0.006109503  0.016499967
+## Heart_rate           -0.008989171       -0.31070318  0.173535392  0.066982836
+## Glucose_level         1.000000000        0.03399938 -0.053231807 -0.019301090
+## Physical_activity     0.033999383        1.00000000 -0.526303286 -0.261151039
+## Work_hours           -0.053231807       -0.52630329  1.000000000  0.485083587
+## Stress_level         -0.019301090       -0.26115104  0.485083587  1.000000000
+## Vitamin_D_level       0.019539194       -0.03131959  0.004706019  0.006899097
+##                     Vitamin_D_level
+## Height                 -0.022731731
+## Weight                 -0.017583128
+## Waist_circumference     0.008301408
+## Heart_rate             -0.006552326
+## Glucose_level           0.019539194
+## Physical_activity      -0.031319588
+## Work_hours              0.004706019
+## Stress_level            0.006899097
+## Vitamin_D_level         1.000000000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:The correlation matrix shows that most relationships among variables are very weak (close to zero), indicating little or no linear association; however, a few moderate relationships exist, such as a positive correlation between weight and waist circumference (0.48) and between work hours and stress level (0.49), and negative correlations between physical activity and work hours (−0.53) and physical activity and heart rate (−0.31).}
+\CommentTok{\#3.a.Create a Scatterplot to examine relationship between Weight and Glucose level and draw the respective line on the scatter plot}
+\FunctionTok{plot}\NormalTok{(exam\_data}\SpecialCharTok{$}\NormalTok{Weight,exam\_data}\SpecialCharTok{$}\NormalTok{Glucose\_level)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(Glucose\_level }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Weight, }\AttributeTok{data =}\NormalTok{ exam\_data), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-9.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:Almost no relationship—points are widely scattered and the regression line is nearly flat, indicating weight has little effect on glucose level.}
+\CommentTok{\#3.b.i:Fit regression model to identify the significant factors affecting Glucose Level.By performing model building/variable selection using a suitable method,present the best fitted model including estimates of the parameter,their CI and p values.}
+\CommentTok{\# Automatically find the best model using step()}
+\NormalTok{best\_model }\OtherTok{\textless{}{-}} \FunctionTok{step}\NormalTok{(}\FunctionTok{lm}\NormalTok{(Glucose\_level }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data =}\NormalTok{ exam\_data, }\AttributeTok{trace=}\DecValTok{0}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## Start:  AIC=7985.2
+## Glucose_level ~ Gender + Diet_type + Sleep_quality + Employment_status + 
+##     Height + Weight + Waist_circumference + Heart_rate + Physical_activity + 
+##     Work_hours + Stress_level + Vitamin_D_level + Diabetes_Status + 
+##     Sleep_group + Binary_Employment
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7985.2
+## Glucose_level ~ Gender + Diet_type + Sleep_quality + Employment_status + 
+##     Height + Weight + Waist_circumference + Heart_rate + Physical_activity + 
+##     Work_hours + Stress_level + Vitamin_D_level + Diabetes_Status + 
+##     Sleep_group
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7985.2
+## Glucose_level ~ Gender + Diet_type + Sleep_quality + Employment_status + 
+##     Height + Weight + Waist_circumference + Heart_rate + Physical_activity + 
+##     Work_hours + Stress_level + Vitamin_D_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Employment_status    3        56 106301  7980.3
+## - Sleep_quality        2        12 106257  7981.4
+## - Physical_activity    1         2 106247  7983.2
+## - Gender               1         7 106252  7983.3
+## - Work_hours           1        12 106257  7983.4
+## - Vitamin_D_level      1        25 106270  7983.7
+## - Heart_rate           1        29 106274  7983.8
+## - Weight               1        32 106277  7983.8
+## - Height               1        54 106299  7984.2
+## - Waist_circumference  1        60 106305  7984.3
+## <none>                             106245  7985.2
+## - Stress_level         1       139 106384  7985.8
+## - Diet_type            3      4357 110602  8059.6
+## - Diabetes_Status      2    287057 393302 10598.9
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7980.25
+## Glucose_level ~ Gender + Diet_type + Sleep_quality + Height + 
+##     Weight + Waist_circumference + Heart_rate + Physical_activity + 
+##     Work_hours + Stress_level + Vitamin_D_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Sleep_quality        2        13 106314  7976.5
+## - Work_hours           1         1 106302  7978.3
+## - Physical_activity    1         3 106304  7978.3
+## - Gender               1         8 106309  7978.4
+## - Vitamin_D_level      1        26 106327  7978.7
+## - Heart_rate           1        28 106329  7978.8
+## - Weight               1        33 106334  7978.9
+## - Height               1        51 106352  7979.2
+## - Waist_circumference  1        62 106363  7979.4
+## <none>                             106301  7980.3
+## - Stress_level         1       133 106434  7980.8
+## - Diet_type            3      4327 110628  8054.0
+## - Diabetes_Status      2    287138 393439 10593.6
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7976.51
+## Glucose_level ~ Gender + Diet_type + Height + Weight + Waist_circumference + 
+##     Heart_rate + Physical_activity + Work_hours + Stress_level + 
+##     Vitamin_D_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Work_hours           1         1 106316  7974.5
+## - Physical_activity    1         3 106317  7974.6
+## - Gender               1         8 106322  7974.7
+## - Vitamin_D_level      1        19 106333  7974.9
+## - Heart_rate           1        27 106341  7975.0
+## - Weight               1        33 106347  7975.1
+## - Height               1        51 106365  7975.5
+## - Waist_circumference  1        61 106375  7975.6
+## <none>                             106314  7976.5
+## - Stress_level         1       135 106449  7977.0
+## - Diet_type            3      4321 110635  8050.2
+## - Diabetes_Status      2    287274 393588 10590.3
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7974.53
+## Glucose_level ~ Gender + Diet_type + Height + Weight + Waist_circumference + 
+##     Heart_rate + Physical_activity + Stress_level + Vitamin_D_level + 
+##     Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Physical_activity    1         6 106321  7972.6
+## - Gender               1         8 106323  7972.7
+## - Vitamin_D_level      1        19 106335  7972.9
+## - Heart_rate           1        27 106342  7973.0
+## - Weight               1        33 106348  7973.1
+## - Height               1        51 106366  7973.5
+## - Waist_circumference  1        60 106376  7973.7
+## <none>                             106316  7974.5
+## - Stress_level         1       178 106494  7975.9
+## - Diet_type            3      4321 110636  8048.2
+## - Diabetes_Status      2    287732 394047 10590.6
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7972.64
+## Glucose_level ~ Gender + Diet_type + Height + Weight + Waist_circumference + 
+##     Heart_rate + Stress_level + Vitamin_D_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Gender               1         8 106329  7970.8
+## - Vitamin_D_level      1        18 106340  7971.0
+## - Heart_rate           1        22 106343  7971.0
+## - Weight               1        32 106353  7971.2
+## - Height               1        51 106373  7971.6
+## - Waist_circumference  1        60 106381  7971.8
+## <none>                             106321  7972.6
+## - Stress_level         1       208 106529  7974.5
+## - Diet_type            3      4315 110636  8046.2
+## - Diabetes_Status      2    288334 394655 10591.7
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7970.78
+## Glucose_level ~ Diet_type + Height + Weight + Waist_circumference + 
+##     Heart_rate + Stress_level + Vitamin_D_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Vitamin_D_level      1        18 106347  7969.1
+## - Heart_rate           1        21 106350  7969.2
+## - Weight               1        25 106354  7969.3
+## - Waist_circumference  1        61 106390  7969.9
+## <none>                             106329  7970.8
+## - Height               1       114 106443  7970.9
+## - Stress_level         1       207 106536  7972.7
+## - Diet_type            3      4324 110652  8044.5
+## - Diabetes_Status      2    288389 394718 10590.0
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7969.12
+## Glucose_level ~ Diet_type + Height + Weight + Waist_circumference + 
+##     Heart_rate + Stress_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Heart_rate           1        21 106367  7967.5
+## - Weight               1        25 106371  7967.6
+## - Waist_circumference  1        60 106407  7968.2
+## <none>                             106347  7969.1
+## - Height               1       116 106463  7969.3
+## - Stress_level         1       206 106552  7971.0
+## - Diet_type            3      4337 110684  8043.1
+## - Diabetes_Status      2    288376 394723 10588.1
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7967.5
+## Glucose_level ~ Diet_type + Height + Weight + Waist_circumference + 
+##     Stress_level + Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Weight               1        26 106393  7966.0
+## - Waist_circumference  1        64 106431  7966.7
+## <none>                             106367  7967.5
+## - Height               1       114 106481  7967.6
+## - Stress_level         1       198 106565  7969.2
+## - Diet_type            3      4347 110714  8041.6
+## - Diabetes_Status      2    288416 394784 10586.4
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7965.99
+## Glucose_level ~ Diet_type + Height + Waist_circumference + Stress_level + 
+##     Diabetes_Status
+## 
+##                       Df Sum of Sq    RSS     AIC
+## - Waist_circumference  1        41 106434  7964.8
+## - Height               1        91 106485  7965.7
+## <none>                             106393  7966.0
+## - Stress_level         1       197 106591  7967.7
+## - Diet_type            3      4340 110733  8040.0
+## - Diabetes_Status      2    288431 394825 10584.6
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: In lm.fit(x, y, offset = offset, singular.ok = singular.ok, ...) :
+##  extra argument 'trace' will be disregarded
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Step:  AIC=7964.76
+## Glucose_level ~ Diet_type + Height + Stress_level + Diabetes_Status
+## 
+##                   Df Sum of Sq    RSS     AIC
+## <none>                         106434  7964.8
+## - Height           1       117 106551  7965.0
+## - Stress_level     1       199 106633  7966.5
+## - Diet_type        3      4337 110771  8038.6
+## - Diabetes_Status  2    288466 394900 10583.0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Use [, 1:13] to only use the original columns and avoid the error!}
+\NormalTok{best\_model }\OtherTok{\textless{}{-}} \FunctionTok{step}\NormalTok{(}\FunctionTok{lm}\NormalTok{(Glucose\_level }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data =}\NormalTok{ exam\_data[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{13}\NormalTok{]), }\AttributeTok{trace =} \DecValTok{0}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(best\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = Glucose_level ~ Diet_type + Work_hours, data = exam_data[, 
+##     1:13])
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -48.880  -9.036  -0.469   9.389  53.742 
+## 
+## Coefficients:
+##                       Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)          111.27691    0.68021 163.593   <2e-16 ***
+## Diet_typePescatarian -15.24066    1.11874 -13.623   <2e-16 ***
+## Diet_typeVegan       -15.86992    1.10813 -14.321   <2e-16 ***
+## Diet_typeVegetarian  -14.65679    0.80676 -18.167   <2e-16 ***
+## Work_hours            -0.04511    0.01770  -2.549   0.0109 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 14.05 on 1995 degrees of freedom
+## Multiple R-squared:  0.2173, Adjusted R-squared:  0.2157 
+## F-statistic: 138.4 on 4 and 1995 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{confint}\NormalTok{(best\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                             2.5 %       97.5 %
+## (Intercept)          109.94291989 112.61090071
+## Diet_typePescatarian -17.43467839 -13.04664635
+## Diet_typeVegan       -18.04313470 -13.69670919
+## Diet_typeVegetarian  -16.23896653 -13.07460580
+## Work_hours            -0.07981635  -0.01039994
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# View parameters, p{-}values, and R{-}squared}
+\FunctionTok{summary}\NormalTok{(best\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = Glucose_level ~ Diet_type + Work_hours, data = exam_data[, 
+##     1:13])
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -48.880  -9.036  -0.469   9.389  53.742 
+## 
+## Coefficients:
+##                       Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)          111.27691    0.68021 163.593   <2e-16 ***
+## Diet_typePescatarian -15.24066    1.11874 -13.623   <2e-16 ***
+## Diet_typeVegan       -15.86992    1.10813 -14.321   <2e-16 ***
+## Diet_typeVegetarian  -14.65679    0.80676 -18.167   <2e-16 ***
+## Work_hours            -0.04511    0.01770  -2.549   0.0109 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 14.05 on 1995 degrees of freedom
+## Multiple R-squared:  0.2173, Adjusted R-squared:  0.2157 
+## F-statistic: 138.4 on 4 and 1995 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# View confidence intervals}
+\FunctionTok{confint}\NormalTok{(best\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                             2.5 %       97.5 %
+## (Intercept)          109.94291989 112.61090071
+## Diet_typePescatarian -17.43467839 -13.04664635
+## Diet_typeVegan       -18.04313470 -13.69670919
+## Diet_typeVegetarian  -16.23896653 -13.07460580
+## Work_hours            -0.07981635  -0.01039994
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:Stepwise regression selected the best model (lowest AIC = 7964.8) with predictors: Diet\_type, Height, Stress\_level, Diabetes\_Status. Among these, Diet\_type and Diabetes\_Status are highly significant (p \textless{} 0.001) with negative effects on glucose, while Height and Stress\_level are not statistically significant (p \textgreater{} 0.05). The model explains \textasciitilde{}78.8\% of variation (R² = 0.788), indicating a good fit, and confidence intervals confirm significance for the important predictors.}
+\CommentTok{\#3.b.ii:Draw a sample size of 10 from the main dataset and predict the glucose level using sampled data based on your fitted model}
+\NormalTok{sample\_10 }\OtherTok{\textless{}{-}}\NormalTok{ main\_data[}\FunctionTok{sample}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(main\_data), }\DecValTok{10}\NormalTok{), ]}
+\FunctionTok{predict}\NormalTok{(best\_model, sample\_10)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     5015     1496     6112     2790     9619     2561     5047     1573 
+## 109.2309 109.3527 108.7604 109.3982 110.9886 109.0401  95.6882 109.4693 
+##     6066     2527 
+## 109.0338 110.7731
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Interpretation:These are the estimated Glucose Levels for the 10 randomly sampled individuals. The top numbers are their original row IDs, and the bottom numbers are their predicted glucose values.}
+\CommentTok{\# 3(b)(iii): Model Adequacy Checking}
+\CommentTok{\# ==========================================}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(best\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{2023_files/figure-latex/unnamed-chunk-1-10.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Linearity (Top Left): Met. The red line is perfectly flat with random scatter.}
+
+\CommentTok{\#Normality (Top Right): Met. The dots follow the straight diagonal line.}
+
+\CommentTok{\#Constant Variance (Bottom Left): Met. The red line is flat and there is no funnel shape.}
+
+\CommentTok{\#No Outliers (Bottom Right): Met. No points cross the dashed red "Cook\textquotesingle{}s distance" lines}
+\CommentTok{\#{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}If not met{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\CommentTok{\#Linearity fails (Curved scatter): Add a squared variable (Polynomial regression).}
+
+\CommentTok{\#Normality fails (Dots leave the straight line): Data transformation (Log or Square{-}root).}
+
+\CommentTok{\#Constant Variance fails (Funnel shape): Data transformation (Log).}
+
+\CommentTok{\#Outliers exist (Dots cross the dashed red lines): Remove those specific outlier data points from the dataset.}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}
